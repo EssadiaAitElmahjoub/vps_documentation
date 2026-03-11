@@ -1,0 +1,95 @@
+## Sécurisation et Configuration d’un VPS (Ubuntu)
+
+Guide simple pour sécuriser un VPS Ubuntu.
+
+1. Mettre à jour le système
+
+Toujours commencer par mettre à jour les paquets du serveur.
+
+## sudo apt update
+## sudo apt upgrade -y
+2. Créer un nouvel utilisateur (éviter root)
+
+Il est recommandé de ne pas utiliser root directement.
+
+Créer un utilisateur :
+
+## sudo adduser nom_utilisateur
+
+Donner les droits administrateur :
+
+## sudo usermod -aG sudo nom_utilisateur
+3.Sécuriser SSH
+
+Modifier la configuration SSH :
+
+## sudo nano /etc/ssh/sshd_config
+
+Modifier ces lignes :
+
+PermitRootLogin no
+PasswordAuthentication yes
+
+Redémarrer SSH :
+
+## sudo systemctl restart ssh
+4.Installer un Firewall (UFW)
+
+Installer UFW :
+
+## sudo apt install ufw -y
+
+Autoriser SSH :
+
+## sudo ufw allow 22
+
+Activer le firewall :
+
+## sudo ufw enable
+
+Voir le statut :
+
+## sudo ufw status
+Optionnel (plus sécurisé)
+
+Autoriser seulement ton IP :
+
+## sudo ufw allow from TON_IP to any port 22
+ 
+## sudo ufw delete allow 22
+Cette commande supprime la règle qui autorise tout le monde à accéder au port 22.
+
+Avant suppression, il peut y avoir une règle comme :
+
+22/tcp  ALLOW Anywhere
+
+ Cela signifie que n’importe qui sur Internet peut tenter de se connecter en SSH.
+
+Après suppression :
+
+seul TON_IP pourra se connecter.
+5.Installer Fail2Ban (Protection contre attaques)
+
+Fail2Ban protège contre les attaques brute-force SSH.
+
+Installation :
+
+## sudo apt install fail2ban -y
+
+Activer le service :
+
+## sudo systemctl enable fail2ban
+## sudo systemctl start fail2ban
+
+Vérifier :
+
+## sudo systemctl status fail2ban
+6.Protection contre les malwares
+
+Installer ClamAV :
+
+## sudo apt install clamav -y
+
+Scanner le serveur :
+
+## clamscan -r /
