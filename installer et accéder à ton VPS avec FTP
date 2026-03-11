@@ -1,0 +1,34 @@
+installer et accéder à ton VPS avec FTP
+________________________________________
+Étape 1 : Mettre à jour ton VPS
+sudo apt update && sudo apt upgrade -y
+________________________________________
+Étape 2 : Installer le serveur FTP (vsftpd)
+sudo apt install vsftpd -y
+________________________________________
+Étape 3 : Configurer vsftpd
+Éditer le fichier de configuration :
+sudo nano /etc/vsftpd.conf
+Mettre ces lignes (support IPv4 et IPv6, accès sécurisé) :
+listen=YES
+listen_ipv6=YES
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+•	listen=YES → support IPv4
+•	listen_ipv6=YES → support IPv6
+•	anonymous_enable=NO → pas d’accès anonyme
+•	local_enable=YES → utilisateurs locaux autorisés
+•	write_enable=YES → permet upload / modification
+•	chroot_local_user=YES → confine l’utilisateur à son dossier home
+Enregistrer (Ctrl+O) et quitter (Ctrl+X).
+________________________________________
+Étape 4 : Redémarrer le serveur FTP
+sudo systemctl restart vsftpd
+sudo systemctl enable vsftpd
+________________________________________
+Étape 5 : Ouvrir les ports dans le firewall
+sudo ufw allow 20/tcp
+sudo ufw allow 21/tcp
+sudo ufw reload
