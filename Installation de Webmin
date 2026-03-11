@@ -1,0 +1,53 @@
+Installation de Webmin
+1️⃣ Mettre à jour le système
+
+Avant toute installation, il est recommandé de mettre à jour la liste des paquets du serveur.
+
+sudo apt update
+2️⃣ Installer les dépendances nécessaires
+
+Installer les outils nécessaires pour télécharger et utiliser des dépôts sécurisés.
+
+sudo apt install wget apt-transport-https -y
+
+wget : permet de télécharger des fichiers depuis Internet.
+
+apt-transport-https : permet à APT d'utiliser des dépôts sécurisés en HTTPS.
+
+3️⃣ Ajouter la clé officielle Webmin
+
+Cette clé permet de vérifier l’authenticité des paquets installés.
+
+wget -qO - http://www.webmin.com/jcameron-key.asc | sudo apt-key add -
+4️⃣ Ajouter le dépôt Webmin
+
+On ajoute le dépôt officiel de Webmin dans la liste des sources du système.
+
+sudo sh -c 'echo "deb http://download.webmin.com/download/repository sarge contrib" > /etc/apt/sources.list.d/webmin.list'
+5️⃣ Mettre à jour les paquets
+
+Après l’ajout du dépôt, on met à jour la liste des paquets pour que le système reconnaisse Webmin.
+
+sudo apt update
+6️⃣ Installer Webmin
+
+Installer le panneau de gestion serveur.
+
+sudo apt install webmin -y
+7️⃣ Ouvrir le port dans le firewall
+
+Webmin utilise le port 10000, il faut donc l’autoriser dans le firewall.
+
+sudo ufw allow 10000
+8️⃣ Recharger le firewall
+
+Appliquer les nouvelles règles du firewall.
+
+sudo ufw reload
+9️⃣ Accéder à Webmin
+
+Après installation, l’interface est accessible via le navigateur :
+
+https://IP_DU_SERVEUR:10000
+
+Puis se connecter avec l’utilisateur root ou un utilisateur sudo.
