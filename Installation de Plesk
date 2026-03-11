@@ -1,0 +1,31 @@
+Installation de Plesk
+1️⃣ Télécharger l’installateur
+
+Télécharger le script officiel d’installation de Plesk.
+
+wget https://autoinstall.plesk.com/plesk-installer
+2️⃣ Donner la permission d’exécution
+
+Rendre le script exécutable pour pouvoir le lancer.
+
+chmod +x plesk-installer
+3️⃣ Lancer l’installation
+
+Exécuter l’installateur pour démarrer l’installation de Plesk.
+
+./plesk-installer
+4️⃣ Installation automatique (optionnel)
+
+Pour installer automatiquement toutes les versions et composants disponibles :
+
+./plesk-installer --all-versions
+5️⃣ Vérifier que le service fonctionne
+
+Après l’installation, vérifier que le service Plesk est actif.
+
+systemctl status psa
+6️⃣ Vérifier les ports ouverts
+
+Voir les ports réseau utilisés par les services du serveur.
+
+ss -tlnp
